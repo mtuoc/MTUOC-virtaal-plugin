@@ -38,7 +38,7 @@ Copieu el fitxer `mtuoc_virtaal.py` al directori intern `virtaal/plugins/tm/mode
   ```bash
   DEST=$(python3 -c "import virtaal.plugins.tm.models as m; print(m.__path__[0])")
   cp mtuoc_virtaal.py "$DEST/"
-  ```
+  ``` 
 
 ### Windows
 
