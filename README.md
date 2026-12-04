@@ -43,7 +43,7 @@ Copieu el fitxer `mtuoc_virtaal.py` al directori intern `virtaal/plugins/tm/mode
 
 ## Windows
 
-# Abans de començar
+**Abans de començar**
 
 Necessites:
 - Virtaal 1.0 (beta o posterior), disponible a la pàgina de Releases.
