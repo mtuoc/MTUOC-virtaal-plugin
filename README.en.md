@@ -148,20 +148,90 @@ Start the server, open Virtaal and a translation file, and select an untranslate
 
 Close Virtaal and run `desinstalla.bat`, or manually delete `mtuoc_virtaal.py`. Leave the rest of the folders and files intact, especially if you have other connectors.
 
-### macOS
+## macOS
 
-* **Application bundle (`Virtaal.app`):**
-  Right-click `Virtaal.app` > *Show Package Contents* (or access it via Terminal) and copy `mtuoc_virtaal.py` to:
-  ```text
-  Virtaal.app/Contents/Resources/lib/python3.x/virtaal/plugins/tm/models/
-  ```
-  *(Or `Virtaal.app/Contents/Frameworks/virtaal/plugins/tm/models/`).*
+### Requirements
 
-* **Python installation:**
-  ```text
-  <PYTHON_PATH>/lib/python3.x/site-packages/virtaal/plugins/tm/models/
-  ```
+* macOS 15 (Sequoia) or later
 
+* Virtaal 1.0 (beta or later), the .dmg from the Releases page
+
+* A running MTUOC server
+
+### Method A: automatic
+
+* Close Virtaal (Cmd + Q).
+
+* Double-click the ZIP file to unzip it.
+
+* Open Terminal, type `bash ` (with a space at the end), drag installa.command into the window, and press Return.
+
+* Follow the instructions until the confirmation message appears.
+
+You can also install it by double-clicking `installa.command`. If macOS states that you do not have permission to execute it, type `chmod +x installa.command` in Terminal.
+
+If macOS blocks the script because it is unsigned, `chmod +x` will not solve it. If you trust the source, authorize it in System Settings → Privacy & Security → Open Anyway.
+
+### Method B: manual
+
+* Close Virtaal.
+
+* In Finder, press Cmd + Shift + G, type \~/Library/Application Support/Virtaal and press Return. If it does not exist, open and close Virtaal once.
+
+* Create this structure and copy the connector into it:
+
+```
+virtaal_plugins/
+├── __init__.py          (empty)
+└── tm/
+    ├── __init__.py      (with one line)
+    └── models/
+        ├── __init__.py  (empty)
+        └── mtuoc_virtaal.py
+
+```
+
+The tm/__init__.py file must contain:
+
+```
+python
+from virtaal.plugins.tm import Plugin
+
+```
+
+To create the files with TextEdit, first choose Format → Make Plain Text, save them with the exact name __init__.py, and verify they do not end in .txt.
+
+### Configuration and testing
+
+* Open Virtaal, verify that MTUOC is enabled in the Translation Memory preferences, and close it.
+
+* If the server is not localhost:8000, run in Terminal:
+
+`open -e "$HOME/Library/Application Support/Virtaal/tm.ini"`
+
+* Modify or add this section and save:
+
+```
+[mtuoc_virtaal]
+host = localhost
+port = 8000
+max_matches = 3
+
+```
+
+* Start the server, open Virtaal, and select an untranslated segment.
+
+If it does not work:
+
+* Translation Memory disappears: check the line in tm/__init__.py.
+
+* MTUOC does not appear in the list: check the paths, names, and extensions.
+
+* It suggests nothing: verify that the server is running, as well as the address, port, and firewall.
+
+### Uninstallation
+
+Run desinstalla.command the same way as the installer (if you use double-click, it may require the same chmod +x), or delete mtuoc_virtaal.py.
 ---
 
 ## Enabling and Configuring
