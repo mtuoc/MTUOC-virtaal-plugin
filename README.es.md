@@ -26,7 +26,7 @@ Conector de traducción automática neuronal (NMT) para **Virtaal 1.0.0** (Pytho
 
 Copie el archivo `mtuoc_virtaal.py` en el directorio interno `virtaal/plugins/tm/models/` de su instalación de Virtaal según su sistema operativo:
 
-### Linux
+## Linux
 
 * **Instalación con Flatpak:**
   ```bash
@@ -40,21 +40,108 @@ Copie el archivo `mtuoc_virtaal.py` en el directorio interno `virtaal/plugins/tm
   cp mtuoc_virtaal.py "$DEST/"
   ```
 
-### Windows
+## Windows
 
-* **Instalación con ejecutable / instalador (carpeta de aplicación):**
-  Copie `mtuoc_virtaal.py` dentro de la carpeta de instalación de Virtaal (habitualmente en `C:\Program Files\Virtaal\`):
-  ```text
-  C:\Program Files\Virtaal\_internal\virtaal\plugins\tm\models\
+**Antes de empezar**
+
+Necesitas:
+- Virtaal 1.0 (beta o posterior), disponible en la página de Releases.
+- Un servidor MTUOC en funcionamiento, y saber su dirección y puerto.
+
+> **Importante:** Cierra Virtaal antes de instalar.
+
+---
+
+**Método A: automático (recomendado)**
+
+1. Guarda `MTUOC-Virtaal.zip` en tu ordenador.
+2. Haz clic derecho sobre él, elige **Extraer todo** y confirma. No ejecutes nada desde dentro del ZIP.
+3. Abre la carpeta extraída y haz doble clic en `installa.bat`. Si no ves las extensiones, es el archivo `installa` de tipo *Archivo por lotes de Windows*.
+4. Si Windows muestra una advertencia de seguridad, continúa solo si el archivo proviene de una fuente de confianza (**Más información** → **Ejecutar de todas formas**).
+5. Pulsa una tecla cuando te lo pida y espera el mensaje de instalación correcta.
+
+---
+
+**Método B: manual**
+
+1. Abre la carpeta de Virtaal
+Pulsa `Win + R`, escribe `%APPDATA%\Virtaal` y pulsa **Enter**. Si no existe, abre Virtaal una vez y ciérralo.
+
+2. Muestra las extensiones
+En el Explorador de archivos, activa **Ver → Mostrar → Extensiones de nombre de archivo** (en Windows 10, la casilla está en la pestaña **Vista**). Así evitarás crear archivos como `__init__.py.txt`.
+
+3. Crea las carpetas y los archivos
+Debes obtener esta estructura:
+
+```text
+%APPDATA%\Virtaal\
+└── virtaal_plugins\
+    ├── __init__.py          (vacío)
+    └── tm\
+        ├── __init__.py      (con una línea)
+        └── models\
+            ├── __init__.py  (vacío)
+            └── mtuoc_virtaal.py
+```
+
+Para crear cada `__init__.py`, haz clic derecho, elige **Nuevo → Documento de texto**, cambia todo el nombre a `__init__.py` (con dos guiones bajos a cada lado) y acepta el cambio de extensión.
+
+4. Escribe la línea imprescindible
+Abre `virtaal_plugins\tm\__init__.py` con el Bloc de notas, escribe esto y guarda:
+
+```python
+from virtaal.plugins.tm import Plugin
+```
+
+> Sin esta línea, desaparece la memoria de traducción de Virtaal.
+
+5. Copia el conector
+Copia `mtuoc_virtaal.py` en `virtaal_plugins\tm\models\`. El nombre debe ser exactamente este.
+
+---
+
+**Configuración (ambos métodos)**
+
+1. Abre Virtaal, comprueba que MTUOC está activado en las preferencias de **Translation Memory**, y ciérralo.
+2. Si el servidor no es `localhost:8000`, pulsa `Win + R` y ejecuta `notepad %APPDATA%\Virtaal\tm.ini`.
+3. Modifica este apartado, o añádelo si no está, sin duplicarlo:
+
+```ini
+[mtuoc_virtaal]
+host = 192.168.1.50
+port = 8000
+max_matches = 3
+```
+
+> La dirección es un ejemplo: pon la de tu servidor. `max_matches` limita las propuestas de MTUOC.
+
+4. Guarda el archivo.
+
+---
+
+**Comprobación**
+
+Arranca el servidor, abre Virtaal y un archivo de traducción, y selecciona un segmento sin traducir. La propuesta debería aparecer debajo del editor.
+
+---
+
+**Solución de problemas**
+
+| Problema | Qué hay que revisar |
+| :--- | :--- |
+| Ha desaparecido Translation Memory | La línea del paso B4 |
+| MTUOC no sale en la lista | La ruta, los nombres y las extensiones de los archivos |
+| MTUOC no propone nada | Que el servidor esté arrancado, la dirección, el puerto y el cortafuegos |
+| Los cambios de `tm.ini` se pierden | Que Virtaal esté cerrado mientras lo editas |
+
+---
+
+**Desinstalación**
+
+Cierra Virtaal y ejecuta `desinstalla.bat`, o borra manualmente `mtuoc_virtaal.py`. Deja el resto de carpetas y archivos, sobre todo si tienes otros conectores.
   ```
-  *(O bien en `C:\Program Files\Virtaal\virtaal\plugins\tm\models\` según la versión del instalador).*
 
-* **Instalación mediante Python:**
-  ```text
-  <RUTA_PYTHON>\Lib\site-packages\virtaal\plugins\tm\models\
-  ```
-
-### macOS
+## macOS
 
 * **Paquete de aplicación (`Virtaal.app`):**
   Haga clic derecho sobre `Virtaal.app` > *Mostrar contenido del paquete* (o acceda desde el terminal) y copie `mtuoc_virtaal.py` en:
