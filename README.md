@@ -143,17 +143,34 @@ Tanca Virtaal i executa `desinstalla.bat`, o esborra manualment `mtuoc_virtaal.p
 
 ### macOS
 
-* **Paquet d'aplicació (`Virtaal.app`):**
-  Feu clic dret sobre `Virtaal.app` > *Mostra el contingut del paquet* (o accediu-hi des del terminal) i copieu `mtuoc_virtaal.py` a:
-  ```text
-  Virtaal.app/Contents/Resources/lib/python3.x/virtaal/plugins/tm/models/
-  ```
-  *(O bé a `Virtaal.app/Contents/Frameworks/virtaal/plugins/tm/models/`).*
+## Mètode A: instal·lació automàtica (Mac)
 
-* **Instal·lació via Python:**
-  ```text
-  <RUTA_PYTHON>/lib/python3.x/site-packages/virtaal/plugins/tm/models/
-  ```
+Tanca Virtaal (Cmd + Q).
+
+Fes doble clic al ZIP per descomprimir-lo.
+
+Obre Terminal, escriu `cd ` (amb un espai al final), arrossega-hi la carpeta MTUOC-Virtaal-Mac i prem Retorn.
+
+Dona permisos d'execució als scripts, per si s'han perdut en la descàrrega o la descompressió:
+
+`chmod +x installa.command desinstalla.command`
+
+Executa l'instal·lador:
+
+`./installa.command`
+
+També pots fer-hi doble clic des del Finder.
+
+Segueix les instruccions fins al missatge de confirmació.
+
+Si macOS bloqueja l'script perquè no pot verificar-ne el desenvolupador, `chmod +x` no ho resol. Si confies en l'origen del fitxer, autoritza'l a Configuració del Sistema → Privacitat i seguretat → Obrir igualment.
+
+## Alternativa sense permisos d'execució:
+
+
+`bash installa.command`
+
+Per desinstal·lar el connector, fes servir `./desinstalla.command` o `bash desinstalla.command` des de la mateixa carpeta.
 
 ---
 
