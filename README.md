@@ -141,36 +141,74 @@ Engega el servidor, obre Virtaal i un fitxer de traducció, i selecciona un segm
 
 Tanca Virtaal i executa `desinstalla.bat`, o esborra manualment `mtuoc_virtaal.py`. Deixa la resta de carpetes i fitxers, sobretot si tens altres connectors.
 
-### macOS
+## macOS
 
-## Mètode A: instal·lació automàtica (Mac)
+### Requisits
 
-Tanca Virtaal (Cmd + Q).
+* macOS 15 (Sequoia) o posterior
+* Virtaal 1.0 (beta o posterior), el .dmg de la pàgina de Releases
+* Un servidor MTUOC en funcionament
 
-Fes doble clic al ZIP per descomprimir-lo.
+### Mètode A: automàtic
 
-Obre Terminal, escriu `cd ` (amb un espai al final), arrossega-hi la carpeta MTUOC-Virtaal-Mac i prem Retorn.
+* Tanca Virtaal (Cmd + Q).
+* Fes doble clic al ZIP per descomprimir-lo.
+* Obre Terminal, escriu `bash ` (amb un espai al final), arrossega-hi installa.command i prem Retorn.
+* Segueix les instruccions fins al missatge de confirmació.
 
-Dona permisos d'execució als scripts, per si s'han perdut en la descàrrega o la descompressió:
+També pots instal·lar-lo amb doble clic a `installa.command`. Si macOS indica que no tens permisos per executar-lo, escriu a Terminal `chmod +x installa.command`.
 
-`chmod +x installa.command desinstalla.command`
+Si macOS bloqueja l'script perquè no està signat, `chmod +x` no ho resol. Si confies en l'origen, autoritza'l a Configuració del Sistema → Privacitat i seguretat → Obrir igualment.
 
-Executa l'instal·lador:
+### Mètode B: manual
 
-`./installa.command`
+* Tanca Virtaal.
+* Al Finder, prem Cmd + Shift + G, escriu ~/Library/Application Support/Virtaal i prem Retorn. Si no existeix, obre i tanca Virtaal una vegada.
+* Crea aquesta estructura i copia-hi el connector:
+```
+virtaal_plugins/
+├── __init__.py          (buit)
+└── tm/
+    ├── __init__.py      (amb una línia)
+    └── models/
+        ├── __init__.py  (buit)
+        └── mtuoc_virtaal.py
+```
+El fitxer tm/__init__.py ha de contenir:
+```
+python
+from virtaal.plugins.tm import Plugin
+```
 
-També pots fer-hi doble clic des del Finder.
+Per crear els fitxers amb TextEdit, tria primer Format → Convertir a text sense format, desa'ls amb el nom exacte __init__.py i comprova que no acabin en .txt.
 
-Segueix les instruccions fins al missatge de confirmació.
+### Configuració i prova
 
-Si macOS bloqueja l'script perquè no pot verificar-ne el desenvolupador, `chmod +x` no ho resol. Si confies en l'origen del fitxer, autoritza'l a Configuració del Sistema → Privacitat i seguretat → Obrir igualment.
+* Obre Virtaal, comprova que MTUOC està activat a les preferències de Translation Memory, i tanca'l.
+* Si el servidor no és localhost:8000, executa a Terminal:
 
-## Alternativa sense permisos d'execució:
+`open -e "$HOME/Library/Application Support/Virtaal/tm.ini"`
 
+* Modifica o afegeix aquest apartat i desa:
 
-`bash installa.command`
+```
+[mtuoc_virtaal]
+host = localhost
+port = 8000
+max_matches = 3
+```
 
-Per desinstal·lar el connector, fes servir `./desinstalla.command` o `bash desinstalla.command` des de la mateixa carpeta.
+* Engega el servidor, obre Virtaal i selecciona un segment sense traduir.
+
+Si no funciona:
+
+* Desapareix Translation Memory: revisa la línia de tm/__init__.py.
+* MTUOC no surt a la llista: revisa les rutes, els noms i les extensions.
+* No proposa res: comprova que el servidor està engegat, l'adreça, el port i el tallafoc.
+
+### Desinstal·lació
+
+Executa desinstalla.command de la mateixa manera que l'instal·lador (si fas servir el doble clic, pot necessitar el mateix chmod +x), o esborra mtuoc_virtaal.py.
 
 ---
 
