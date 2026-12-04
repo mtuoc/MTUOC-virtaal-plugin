@@ -27,7 +27,7 @@ Connector de traducció automàtica neuronal (NMT) per a **Virtaal 1.0.0** (Pyth
 
 Copieu el fitxer `mtuoc_virtaal.py` al directori intern `virtaal/plugins/tm/models/` de la vostra instal·lació de Virtaal segons el vostre sistema operatiu:
 
-### Linux
+## Linux
 
 * **Instal·lació amb Flatpak:**
   ```bash
@@ -41,9 +41,9 @@ Copieu el fitxer `mtuoc_virtaal.py` al directori intern `virtaal/plugins/tm/mode
   cp mtuoc_virtaal.py "$DEST/"
   ``` 
 
-### Windows
+## Windows
 
-## Abans de començar
+# Abans de començar
 
 Necessites:
 - Virtaal 1.0 (beta o posterior), disponible a la pàgina de Releases.
@@ -53,7 +53,7 @@ Necessites:
 
 ---
 
-## Mètode A: automàtic (recomanat)
+**Mètode A: automàtic (recomanat)**
 
 1. Desa `MTUOC-Virtaal.zip` al teu ordinador.
 2. Fes-hi clic dret, tria **Extreu-ho tot** i confirma. No executis res des de dins del ZIP.
@@ -63,15 +63,15 @@ Necessites:
 
 ---
 
-## Mètode B: manual
+**Mètode B: manual**
 
-### 1. Obre la carpeta de Virtaal
+1. Obre la carpeta de Virtaal
 Prem `Win + R`, escriu `%APPDATA%\Virtaal` i prem **Enter**. Si no existeix, obre Virtaal una vegada i tanca'l.
 
-### 2. Mostra les extensions
+2. Mostra les extensions
 A l'Explorador de fitxers, activa **Visualitza → Mostra → Extensions de nom de fitxer** (a Windows 10, la casella és a la pestanya **Visualitza**). Així evitaràs crear fitxers com `__init__.py.txt`.
 
-### 3. Crea les carpetes i els fitxers
+3. Crea les carpetes i els fitxers
 Has d'obtenir aquesta estructura:
 
 ```text
@@ -87,7 +87,7 @@ Has d'obtenir aquesta estructura:
 
 Per crear cada `__init__.py`, fes clic dret, tria **Nou → Document de text**, canvia tot el nom a `__init__.py` (amb dos guions baixos a cada banda) i accepta el canvi d'extensió.
 
-### 4. Escriu la línia imprescindible
+4. Escriu la línia imprescindible
 Obre `virtaal_plugins\tm\__init__.py` amb el Bloc de notes, escriu això i desa:
 
 ```python
@@ -96,12 +96,12 @@ from virtaal.plugins.tm import Plugin
 
 > Sense aquesta línia, desapareix la memòria de traducció de Virtaal.
 
-### 5. Copia el connector
+5. Copia el connector
 Copia `mtuoc_virtaal.py` a `virtaal_plugins\tm\models\`. El nom ha de ser exactament aquest.
 
 ---
 
-## Configuració (tots dos mètodes)
+**Configuració (tots dos mètodes)**
 
 1. Obre Virtaal, comprova que MTUOC està activat a les preferències de **Translation Memory**, i tanca'l.
 2. Si el servidor no és `localhost:8000`, prem `Win + R` i executa `notepad %APPDATA%\Virtaal\tm.ini`.
@@ -120,13 +120,13 @@ max_matches = 3
 
 ---
 
-## Comprovació
+**Comprovació**
 
 Engega el servidor, obre Virtaal i un fitxer de traducció, i selecciona un segment sense traduir. La proposta hauria d'aparèixer sota l'editor.
 
 ---
 
-## Solució de problemes
+**Solució de problemes**
 
 | Problema | Què cal revisar |
 | :--- | :--- |
@@ -137,7 +137,7 @@ Engega el servidor, obre Virtaal i un fitxer de traducció, i selecciona un segm
 
 ---
 
-## Desinstal·lació
+**Desinstal·lació**
 
 Tanca Virtaal i executa `desinstalla.bat`, o esborra manualment `mtuoc_virtaal.py`. Deixa la resta de carpetes i fitxers, sobretot si tens altres connectors.
 
