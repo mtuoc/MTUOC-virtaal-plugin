@@ -143,18 +143,72 @@ Cierra Virtaal y ejecuta `desinstalla.bat`, o borra manualmente `mtuoc_virtaal.p
 
 ## macOS
 
-* **Paquete de aplicación (`Virtaal.app`):**
-  Haga clic derecho sobre `Virtaal.app` > *Mostrar contenido del paquete* (o acceda desde el terminal) y copie `mtuoc_virtaal.py` en:
-  ```text
-  Virtaal.app/Contents/Resources/lib/python3.x/virtaal/plugins/tm/models/
-  ```
-  *(O bien en `Virtaal.app/Contents/Frameworks/virtaal/plugins/tm/models/`).*
+### Requisitos
 
-* **Instalación mediante Python:**
-  ```text
-  <RUTA_PYTHON>/lib/python3.x/site-packages/virtaal/plugins/tm/models/
-  ```
+- macOS 15 (Sequoia) o posterior
+- Virtaal 1.0 (beta o posterior), el .dmg de la página de Releases
+- Un servidor MTUOC en funcionamiento
 
+### Método A: automático
+
+- Cierra Virtaal (Cmd + Q).
+- Haz doble clic en el ZIP para descomprimirlo.
+- Abre Terminal, escribe `bash ` (con un espacio al final), arrastra allí installa.command y pulsa Retorno.
+- Sigue las instrucciones hasta el mensaje de confirmación.
+
+También puedes instalarlo haciendo doble clic en `installa.command`. Si macOS indica que no tienes permisos para ejecutarlo, escribe en Terminal `chmod +x installa.command`.
+
+Si macOS bloquea el script porque no está firmado, `chmod +x` no lo resuelve. Si confías en el origen, autorízalo en Ajustes del Sistema → Privacidad y seguridad → Abrir de todos modos.
+
+### Método B: manual
+
+- Cierra Virtaal.
+- En el Finder, pulsa Cmd + Shift + G, escribe ~/Library/Application Support/Virtaal y pulsa Retorno. Si no existe, abre y cierra Virtaal una vez.
+- Crea esta estructura y copia en ella el conector:
+```
+virtaal_plugins/
+├── __init__.py          (vacío)
+└── tm/
+    ├── __init__.py      (con una línea)
+    └── models/
+        ├── __init__.py  (vacío)
+        └── mtuoc_virtaal.py
+```
+El archivo tm/__init__.py debe contener:
+```
+python
+from virtaal.plugins.tm import Plugin
+```
+
+Para crear los archivos con TextEdit, elige primero Formato → Convertir a texto sin formato, guárdalos con el nombre exacto __init__.py y comprueba que no terminen en .txt.
+
+### Configuración y prueba
+
+- Abre Virtaal, comprueba que MTUOC está activado en las preferencias de Translation Memory, y ciérralo.
+- Si el servidor no es localhost:8000, ejecuta en Terminal:
+
+`open -e "$HOME/Library/Application Support/Virtaal/tm.ini"`
+
+- Modifica o añade este apartado y guarda:
+
+```
+[mtuoc_virtaal]
+host = localhost
+port = 8000
+max_matches = 3
+```
+
+- Inicia el servidor, abre Virtaal y selecciona un segmento sin traducir.
+
+Si no funciona:
+
+- Desaparece Translation Memory: revisa la línea de tm/__init__.py.
+- MTUOC no aparece en la lista: revisa las rutas, los nombres y las extensiones.
+- No propone nada: comprueba que el servidor esté iniciado, la dirección, el puerto y el cortafuegos.
+
+### Desinstalación
+
+Ejecuta desinstalla.command de la misma manera que el instalador (si usas el doble clic, puede necesitar el mismo chmod +x), o borra mtuoc_virtaal.py.
 ---
 
 ## Activación y configuración
