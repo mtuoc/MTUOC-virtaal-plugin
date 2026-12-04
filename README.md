@@ -43,17 +43,103 @@ Copieu el fitxer `mtuoc_virtaal.py` al directori intern `virtaal/plugins/tm/mode
 
 ### Windows
 
-* **Instal·lació amb executable / instal·lador (carpeta d'aplicació):**
-  Copieu `mtuoc_virtaal.py` dins la carpeta d'instal·lació de Virtaal (habitualment a `C:\Program Files\Virtaal\`):
-  ```text
-  C:\Program Files\Virtaal\_internal\virtaal\plugins\tm\models\
-  ```
-  *(O bé a `C:\Program Files\Virtaal\virtaal\plugins\tm\models\` segons la versió de l'instal·lador).*
+## Abans de començar
 
-* **Instal·lació via Python:**
-  ```text
-  <RUTA_PYTHON>\Lib\site-packages\virtaal\plugins\tm\models\
-  ```
+Necessites:
+- Virtaal 1.0 (beta o posterior), disponible a la pàgina de Releases.
+- Un servidor MTUOC en funcionament, i saber-ne l'adreça i el port.
+
+> **Important:** Tanca Virtaal abans d'instal·lar.
+
+---
+
+## Mètode A: automàtic (recomanat)
+
+1. Desa `MTUOC-Virtaal.zip` al teu ordinador.
+2. Fes-hi clic dret, tria **Extreu-ho tot** i confirma. No executis res des de dins del ZIP.
+3. Obre la carpeta extreta i fes doble clic a `installa.bat`. Si no veus les extensions, és el fitxer `installa` de tipus *Fitxer per lots de Windows*.
+4. Si Windows mostra un avís de seguretat, continua només si el fitxer prové d'una font de confiança (**Més informació** → **Executa igualment**).
+5. Prem una tecla quan t'ho demani i espera el missatge d'instal·lació correcta.
+
+---
+
+## Mètode B: manual
+
+### 1. Obre la carpeta de Virtaal
+Prem `Win + R`, escriu `%APPDATA%\Virtaal` i prem **Enter**. Si no existeix, obre Virtaal una vegada i tanca'l.
+
+### 2. Mostra les extensions
+A l'Explorador de fitxers, activa **Visualitza → Mostra → Extensions de nom de fitxer** (a Windows 10, la casella és a la pestanya **Visualitza**). Així evitaràs crear fitxers com `__init__.py.txt`.
+
+### 3. Crea les carpetes i els fitxers
+Has d'obtenir aquesta estructura:
+
+```text
+%APPDATA%\Virtaal\
+└── virtaal_plugins\
+    ├── __init__.py          (buit)
+    └── tm\
+        ├── __init__.py      (amb una línia)
+        └── models\
+            ├── __init__.py  (buit)
+            └── mtuoc_virtaal.py
+```
+
+Per crear cada `__init__.py`, fes clic dret, tria **Nou → Document de text**, canvia tot el nom a `__init__.py` (amb dos guions baixos a cada banda) i accepta el canvi d'extensió.
+
+### 4. Escriu la línia imprescindible
+Obre `virtaal_plugins\tm\__init__.py` amb el Bloc de notes, escriu això i desa:
+
+```python
+from virtaal.plugins.tm import Plugin
+```
+
+> Sense aquesta línia, desapareix la memòria de traducció de Virtaal.
+
+### 5. Copia el connector
+Copia `mtuoc_virtaal.py` a `virtaal_plugins\tm\models\`. El nom ha de ser exactament aquest.
+
+---
+
+## Configuració (tots dos mètodes)
+
+1. Obre Virtaal, comprova que MTUOC està activat a les preferències de **Translation Memory**, i tanca'l.
+2. Si el servidor no és `localhost:8000`, prem `Win + R` i executa `notepad %APPDATA%\Virtaal\tm.ini`.
+3. Modifica aquest apartat, o afegeix-lo si no hi és, sense duplicar-lo:
+
+```ini
+[mtuoc_virtaal]
+host = 192.168.1.50
+port = 8000
+max_matches = 3
+```
+
+> L'adreça és un exemple: posa-hi la del teu servidor. `max_matches` limita les propostes de MTUOC.
+
+4. Desa el fitxer.
+
+---
+
+## Comprovació
+
+Engega el servidor, obre Virtaal i un fitxer de traducció, i selecciona un segment sense traduir. La proposta hauria d'aparèixer sota l'editor.
+
+---
+
+## Solució de problemes
+
+| Problema | Què cal revisar |
+| :--- | :--- |
+| Ha desaparegut Translation Memory | La línia del pas B4 |
+| MTUOC no surt a la llista | La ruta, els noms i les extensions dels fitxers |
+| MTUOC no proposa res | Que el servidor estigui engegat, l'adreça, el port i el tallafoc |
+| Els canvis de `tm.ini` es perden | Que Virtaal estigui tancat mentre l'edites |
+
+---
+
+## Desinstal·lació
+
+Tanca Virtaal i executa `desinstalla.bat`, o esborra manualment `mtuoc_virtaal.py`. Deixa la resta de carpetes i fitxers, sobretot si tens altres connectors.
 
 ### macOS
 
